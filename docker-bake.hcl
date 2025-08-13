@@ -1,5 +1,5 @@
 target "common-base" {
-  context = "official-templates/base"
+  context = "./"
   dockerfile = "Dockerfile"
   platforms = ["linux/amd64"]
   contexts = {
@@ -9,7 +9,7 @@ target "common-base" {
   }
 }
 
-target "cuda12.4.1" {
+target "cuda" {
   inherits = ["common-base"]
   tags = [
     "yashbhamare123/runpod:tryon",

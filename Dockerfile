@@ -1,17 +1,18 @@
-ARG BASE_IMAGE = non-existing
-FROM $(BASE_IMAGE)
+ARG BASE_IMAGE=non-existing
+FROM ${BASE_IMAGE}
 
-SHELL ['bin/bash', '-o', 'pipefail', '-c']
+SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 
-ENV DEBIAN_FRONTEND = non-interactive
-ENV PYTHONUNBUFFERED = 1
-ENV TZ = 'Asia/Kolkata'
-ENV PIP_NO_CACHE_DIR = false
+ENV SHELL=/bin/bash
+ENV DEBIAN_FRONTEND=non-interactive
+ENV PYTHONUNBUFFERED=1
+ENV TZ='Asia/Kolkata'
+ENV PIP_NO_CACHE_DIR=false
 
-ARG NETWORK_VOLUME_DIR = '~/workspace'
-ENV HF_HOME = '$(NETWORK_VOLUME_DIR)/.cache/huggingface'
-ENV VIRTUALVENV_OVERRIDE_APP_DATA = '$(NETWORK_VOLUME_DIR)/.cache/virtualvenv'
-ENV PIP_CACHE_DIR = '$(NETWORK_VOLUME_DIR)/.cache/pip'
+ARG NETWORK_VOLUME_DIR='~/workspace'
+ENV HF_HOME='${NETWORK_VOLUME_DIR}/.cache/huggingface'
+ENV VIRTUALVENV_OVERRIDE_APP_DATA='${NETWORK_VOLUME_DIR}/.cache/virtualvenv'
+ENV PIP_CACHE_DIR='${NETWORK_VOLUME_DIR}/.cache/pip'
 
 ENV HF_HUB_ENABLE_HF_TRANSFER=1
 ENV HF_XET_HIGH_PERFORMANCE=1
@@ -19,7 +20,7 @@ ENV HF_XET_HIGH_PERFORMANCE=1
 ENV PIP_BREAK_SYSTEM_PACKAGES=1
 ENV PIP_ROOT_USER_ACTION=ignore
 
-WORKDIR $(NETWORK_VOLUME_DIR)
+WORKDIR ${NETWORK_VOLUME_DIR}
 
 RUN apt-get update --yes && \
     apt-get upgrade --yes
@@ -66,7 +67,7 @@ RUN git clone https://github.com/comfyanonymous/ComfyUI.git && \
     cd custom_nodes && \
     git clone https://github.com/Comfy-Org/ComfyUI-Manager.git
 
-WORKDIR $(NETWORK_VOLUME_DIR)/ComfyUI/custom_nodes
+WORKDIR ${NETWORK_VOLUME_DIR}/ComfyUI/custom_nodes
 
 # Install custom nodes
 RUN git clone https://github.com/lldacing/ComfyUI_Patches_ll && \
@@ -102,7 +103,7 @@ RUN git clone https://github.com/lldacing/ComfyUI_Patches_ll && \
     git clone https://github.com/tooldigital/ComfyUI-Yolo-Cropper.git && \
     pip install ultralytics
 
-COPY ./hf_models_tryon.py
+COPY ./hf_models_tryon.py .
 
 COPY --from=logo runpod.txt /etc/runpod.txt
 RUN echo 'cat /etc/runpod.txt' >> /root/.bashrc
