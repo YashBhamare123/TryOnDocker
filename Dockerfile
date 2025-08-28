@@ -35,7 +35,7 @@ RUN apt-get install --yes --no-install-recommends \
     libv4l-dev libx264-dev libxrender-dev libxvidcore-dev \
     cifs-utils nfs-common zstd
 
-RUN add-apt-respository ppa:deadsnakes/ppa --yes
+RUN add-apt-repository ppa:deadsnakes/ppa --yes
 
 RUN apt-get install --yes --no-install-recommends \
     python3.12-dev python3.12-venv python-is-python3 &&\
@@ -63,7 +63,7 @@ COPY --chmod=755 post_start.sh /
 # Install comfy and comfy manager
 RUN git clone https://github.com/comfyanonymous/ComfyUI.git && \
     cd ComfyUI && \
-    pip install -r requirements.txt \
+    pip install -r requirements.txt &&\
     cd custom_nodes && \
     git clone https://github.com/Comfy-Org/ComfyUI-Manager.git
 

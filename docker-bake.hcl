@@ -12,7 +12,7 @@ target "common-base" {
 target "cuda" {
   inherits = ["common-base"]
   tags = [
-    "yashbhamare123/runpod:tryon",
+    "yashbhamare123/runpod:tryonv2",
   ]
   args = {
     BASE_IMAGE = "nvidia/cuda:12.4.1-base-ubuntu22.04"
